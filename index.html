@@ -6,7 +6,7 @@
 <title>RachTech Studio | Web Design &amp; Development | Design. Develop. Grow.</title>
 <meta name="description" content="RachTech Studio designs and develops modern, high-converting websites. Squarespace, WordPress, Wix, eCommerce, and custom builds.">
 <meta property="og:title" content="RachTech Studio | Web Design &amp; Development | Design. Develop. Grow.">
-<meta property="og:description" content="RachTech Studio designs and develops modern, high-converting websites for businesses. Squarespace, WordPress, Wix, eCommerce, and custom builds. Let's grow your business online.">
+<meta property="og:description" content="RachTech Studio designs and develops modern, high-converting websites for businesses ready to grow online.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="founder.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,770 +23,274 @@
   "name": "RachTech Studio",
   "description": "Web design and development studio delivering modern, high-converting websites.",
   "email": "rachtechstudio@gmail.com",
-  "url": "https://www.winsomeideas.com",
-  "founder": {
-    "@type": "Person",
-    "name": "Racheal"
-  },
+  "founder": { "@type": "Person", "name": "Racheal" },
   "knowsAbout": ["Web Design", "Web Development", "Squarespace", "WordPress", "Wix", "Shopify", "eCommerce"]
 }
 </script>
-<style>
-/* ===== DESIGN SYSTEM ===== */
-:root {
-  --primary: #1A1A2E;
-  --teal: #00D4AA;
-  --gold: #F5C518;
-  --light: #F8F9FA;
-  --charcoal: #2D2D2D;
-  --error: #E74C3C;
-  --white: #FFFFFF;
-  --gray-200: #C8C8D4;
-  --gray-300: #9A9AB0;
-  --gray-400: #6B6B80;
-  --gray-500: #3A3A4A;
-  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --ease: cubic-bezier(.4,0,.2,1);
-  --shadow-card: 0 4px 6px rgba(0,0,0,0.1);
-  --shadow-elevated: 0 8px 25px rgba(0,0,0,0.15);
-  --radius-card: 8px;
-  --radius-btn: 999px;
-}
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { font-family: var(--font-body); background: var(--primary); color: var(--gray-200); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; font-size: 16px; }
-h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); color: var(--white); line-height: 1.2; }
-h1 { font-weight: 700; font-size: clamp(36px, 5vw, 64px); }
-h2 { font-weight: 600; font-size: clamp(28px, 4vw, 48px); }
-h3 { font-weight: 600; font-size: clamp(20px, 2.5vw, 28px); }
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.skip-link { position: absolute; top: -100%; left: 16px; background: var(--teal); color: var(--primary); padding: 12px 24px; border-radius: var(--radius-card); font-weight: 600; z-index: 10000; }
-.skip-link:focus { top: 16px; }
-@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-
-/* ===== BUTTONS ===== */
-.btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; background: var(--teal); color: var(--primary); font-family: var(--font-body); font-weight: 600; font-size: 16px; border-radius: var(--radius-btn); border: none; cursor: pointer; transition: all 0.3s ease; }
-.btn-primary:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(0,212,170,0.35); }
-.btn-primary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; background: transparent; color: var(--white); font-family: var(--font-body); font-weight: 600; font-size: 16px; border-radius: var(--radius-btn); border: 1px solid var(--gray-500); cursor: pointer; transition: all 0.3s ease; }
-.btn-secondary:hover { border-color: var(--teal); background: rgba(0,212,170,0.08); }
-.btn-secondary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-
-/* ===== NAVIGATION ===== */
-.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: all 0.3s ease; }
-.nav.scrolled { background: rgba(26,26,46,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,212,170,0.1); padding: 12px 0; }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.nav-logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; color: var(--white); display: flex; align-items: center; gap: 8px; }
-.nav-logo span { color: var(--teal); }
-.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--gray-300); transition: color 0.3s ease; position: relative; }
-.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--teal); transition: width 0.3s ease; }
-.nav-links a:hover, .nav-links a.active { color: var(--white); }
-.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-.nav-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
-.nav-cta { padding: 10px 24px; background: var(--teal); color: var(--primary); font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; border: none; border-radius: var(--radius-btn); cursor: pointer; transition: all 0.3s ease; }
-.nav-cta:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(0,212,170,0.3); }
-.nav-cta:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.nav-mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
-.nav-mobile-toggle span { width: 24px; height: 2px; background: var(--white); transition: all 0.3s ease; }
-.mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26,26,46,0.98); backdrop-filter: blur(20px); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
-.mobile-menu.open { display: flex; }
-.mobile-menu a { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; color: var(--gray-200); transition: color 0.3s ease; min-height: 44px; display: flex; align-items: center; }
-.mobile-menu a:hover { color: var(--white); }
-.mobile-close { position: absolute; top: 24px; right: 24px; background: none; border: none; cursor: pointer; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-.mobile-close svg { width: 28px; height: 28px; stroke: var(--white); }
-@media(max-width:768px) {
-  .nav-links, .nav .nav-cta { display: none; }
-  .nav-mobile-toggle { display: flex; }
-}
-
-/* ===== HERO ===== */
-.hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 120px 0 80px; background: var(--primary); }
-.hero-bg { position: absolute; inset: 0; z-index: 0; }
-.hero-bg::before { content: ''; position: absolute; top: -40%; right: -20%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,212,170,0.12), transparent 70%); filter: blur(80px); }
-.hero-bg::after { content: ''; position: absolute; bottom: -30%; left: -10%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(245,197,24,0.06), transparent 70%); filter: blur(80px); }
-.hero-content { position: relative; z-index: 1; max-width: 720px; }
-.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-btn); border: 1px solid rgba(0,212,170,0.3); background: rgba(0,212,170,0.08); font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 24px; }
-.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
-.hero h1 { margin-bottom: 24px; }
-.hero-text { font-size: 18px; color: var(--gray-300); line-height: 1.8; margin-bottom: 40px; max-width: 600px; }
-.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
-@media(max-width:768px) {
-  .hero { text-align: center; }
-  .hero-text { margin-left: auto; margin-right: auto; }
-  .hero-ctas { justify-content: center; }
-}
-
-/* ===== SECTIONS ===== */
-.section { padding: 80px 0; }
-.section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
-.section-label::before { content: ''; width: 24px; height: 1px; background: var(--teal); }
-.section-title { font-size: clamp(28px, 4vw, 48px); margin-bottom: 16px; }
-.section-subtitle { font-size: 16px; color: var(--gray-300); max-width: 600px; line-height: 1.8; }
-.section-header { margin-bottom: 48px; }
-.section-header.center { text-align: center; }
-.section-header.center .section-subtitle { margin: 0 auto; }
-@media(max-width:768px) { .section { padding: 48px 0; } }
-
-/* ===== ABOUT ===== */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.founder-img-wrap { position: relative; max-width: 420px; }
-.founder-img { width: 100%; border-radius: var(--radius-card); aspect-ratio: 4/5; object-fit: cover; object-position: center top; box-shadow: var(--shadow-elevated); }
-.founder-img-accent { position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px; border-radius: var(--radius-card); border: 1px solid rgba(0,212,170,0.15); z-index: -1; }
-.about-text p { margin-bottom: 16px; color: var(--gray-300); line-height: 1.8; font-size: 16px; }
-.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); }
-.stat-item { text-align: center; }
-.stat-num { font-family: var(--font-heading); font-weight: 700; font-size: 28px; color: var(--teal); }
-.stat-label { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
-@media(max-width:768px) {
-  .about-grid { grid-template-columns: 1fr; text-align: center; }
-  .founder-img-wrap { margin: 0 auto; max-width: 300px; }
-  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-}
-
-/* ===== SERVICES ===== */
-.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.service-card { padding: 32px 24px; border-radius: var(--radius-card); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease; cursor: pointer; }
-.service-card:hover { background: rgba(0,212,170,0.04); border-color: rgba(0,212,170,0.15); transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
-.service-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(0,212,170,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-.service-icon svg { width: 24px; height: 24px; stroke: var(--teal); }
-.service-card h3 { font-size: 20px; margin-bottom: 12px; }
-.service-card p { font-size: 15px; color: var(--gray-400); line-height: 1.7; margin-bottom: 16px; }
-.service-link { font-size: 14px; font-weight: 600; color: var(--teal); display: inline-flex; align-items: center; gap: 6px; transition: gap 0.3s ease; }
-.service-card:hover .service-link { gap: 10px; }
-@media(max-width:900px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-@media(max-width:500px) { .services-grid { grid-template-columns: 1fr; } }
-
-/* ===== PORTFOLIO ===== */
-.filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; justify-content: center; }
-.filter-tab { padding: 8px 20px; border-radius: var(--radius-btn); border: 1px solid rgba(255,255,255,0.1); background: transparent; color: var(--gray-300); font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; min-height: 44px; }
-.filter-tab:hover { border-color: var(--teal); color: var(--white); }
-.filter-tab.active { background: var(--teal); color: var(--primary); border-color: var(--teal); }
-.filter-tab:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.portfolio-card { border-radius: var(--radius-card); overflow: hidden; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease; cursor: pointer; }
-.portfolio-card.hidden { display: none; }
-.portfolio-card:hover { border-color: rgba(0,212,170,0.2); transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
-.portfolio-thumb { aspect-ratio: 16/9; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.portfolio-thumb-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-.portfolio-thumb-text { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.7); text-align: center; padding: 16px; }
-.portfolio-overlay { position: absolute; inset: 0; background: rgba(26,26,46,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity 0.3s ease; }
-.portfolio-card:hover .portfolio-overlay { opacity: 1; }
-.portfolio-overlay .overlay-name { font-family: var(--font-heading); font-weight: 600; color: var(--white); font-size: 16px; }
-.portfolio-overlay .overlay-tag { font-size: 12px; padding: 4px 12px; border-radius: var(--radius-btn); background: var(--teal); color: var(--primary); font-weight: 600; }
-.portfolio-overlay .overlay-btn { margin-top: 8px; padding: 8px 20px; border-radius: var(--radius-btn); background: transparent; border: 1px solid var(--white); color: var(--white); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
-.portfolio-overlay .overlay-btn:hover { background: var(--white); color: var(--primary); }
-.portfolio-cta { text-align: center; margin-top: 48px; }
-.portfolio-cta p { font-size: 18px; color: var(--gray-300); margin-bottom: 24px; font-style: italic; }
-@media(max-width:768px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
-@media(max-width:500px) { .portfolio-grid { grid-template-columns: 1fr; } }
-
-/* ===== LIGHTBOX ===== */
-.lightbox { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 24px; }
-.lightbox.open { display: flex; }
-.lightbox-content { background: var(--primary); border-radius: 12px; max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08); }
-.lightbox-image { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; border-radius: 12px 12px 0 0; }
-.lightbox-body { padding: 32px; }
-.lightbox-body h3 { font-size: 24px; margin-bottom: 4px; }
-.lightbox-industry { font-size: 14px; color: var(--teal); margin-bottom: 16px; }
-.lightbox-body p { font-size: 15px; color: var(--gray-300); line-height: 1.8; margin-bottom: 20px; }
-.lightbox-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.lightbox-badge { padding: 4px 12px; border-radius: var(--radius-btn); background: rgba(0,212,170,0.1); color: var(--teal); font-size: 12px; font-weight: 600; }
-.lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; }
-.lightbox-close:hover { background: rgba(255,255,255,0.2); }
-.lightbox-close svg { width: 20px; height: 20px; stroke: var(--white); }
-
-/* ===== TESTIMONIALS ===== */
-.testimonial-carousel { position: relative; overflow: hidden; }
-.testimonial-track { display: flex; transition: transform 0.5s ease; }
-.testimonial-slide { min-width: 100%; padding: 0 16px; box-sizing: border-box; }
-.testimonial-slide-inner { max-width: 700px; margin: 0 auto; text-align: center; padding: 48px 32px; border-radius: var(--radius-card); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); }
-.testimonial-stars { color: var(--gold); font-size: 20px; letter-spacing: 4px; margin-bottom: 24px; }
-.testimonial-slide blockquote { font-size: 18px; color: var(--gray-200); line-height: 1.8; font-style: italic; margin-bottom: 24px; }
-.testimonial-author-name { font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: var(--white); }
-.testimonial-author-biz { font-size: 14px; color: var(--gray-400); }
-.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
-.carousel-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gray-500); border: none; cursor: pointer; transition: all 0.3s ease; padding: 0; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-.carousel-dot::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--gray-500); transition: all 0.3s ease; }
-.carousel-dot.active::after, .carousel-dot:hover::after { background: var(--teal); transform: scale(1.3); }
-.carousel-dot { background: transparent; }
-.testimonial-note { text-align: center; margin-top: 20px; font-size: 13px; color: var(--gray-500); font-style: italic; }
-
-/* ===== CTA BANNER ===== */
-.cta-banner { text-align: center; padding: 80px 24px; background: var(--primary); position: relative; overflow: hidden; }
-.cta-banner::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,212,170,0.06), transparent 70%); filter: blur(60px); pointer-events: none; }
-.cta-banner h2 { font-size: clamp(24px, 3.5vw, 36px); margin-bottom: 24px; position: relative; max-width: 700px; margin-left: auto; margin-right: auto; }
-.cta-banner .btn-primary { position: relative; }
-
-/* ===== CONTACT ===== */
-.contact-section { background: rgba(255,255,255,0.01); }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-.contact-info h2 { margin-bottom: 16px; }
-.contact-info > p { color: var(--gray-300); line-height: 1.8; margin-bottom: 32px; }
-.contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
-.contact-detail-icon { width: 44px; height: 44px; border-radius: var(--radius-card); background: rgba(0,212,170,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.contact-detail-icon svg { width: 20px; height: 20px; stroke: var(--teal); }
-.contact-detail div { font-size: 15px; }
-.contact-detail .contact-detail-label { font-size: 12px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
-.contact-detail a { color: var(--white); transition: color 0.3s ease; }
-.contact-detail a:hover { color: var(--teal); }
-.contact-form { display: flex; flex-direction: column; gap: 20px; }
-.form-group { display: flex; flex-direction: column; gap: 6px; }
-.form-group label { font-size: 14px; font-weight: 500; color: var(--gray-300); }
-.form-group input, .form-group select, .form-group textarea { padding: 14px 16px; border-radius: var(--radius-card); border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: var(--white); font-family: var(--font-body); font-size: 15px; transition: border-color 0.3s ease; outline: none; width: 100%; min-height: 44px; }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
-.form-group input.invalid, .form-group select.invalid, .form-group textarea.invalid { border-color: var(--error); }
-.form-error { font-size: 12px; color: var(--error); display: none; }
-.form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A9AB0' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-.form-group select option { background: var(--primary); color: var(--white); }
-.form-group textarea { min-height: 120px; resize: vertical; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.form-submit { padding: 16px 32px; background: var(--teal); color: var(--primary); font-family: var(--font-body); font-weight: 600; font-size: 16px; border: none; border-radius: var(--radius-btn); cursor: pointer; transition: all 0.3s ease; min-height: 44px; }
-.form-submit:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(0,212,170,0.35); }
-.form-submit:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.form-success { display: none; text-align: center; padding: 24px; color: var(--teal); font-weight: 600; font-size: 16px; }
-.form-success svg { width: 48px; height: 48px; stroke: var(--teal); margin: 0 auto 12px; }
-.form-note { font-size: 13px; color: var(--gray-500); font-style: italic; text-align: center; }
-.social-links { display: flex; gap: 12px; margin-top: 24px; }
-.social-link { width: 44px; height: 44px; border-radius: var(--radius-card); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
-.social-link:hover { background: rgba(0,212,170,0.15); }
-.social-link svg { width: 18px; height: 18px; fill: var(--gray-400); }
-.social-link:hover svg { fill: var(--white); }
-@media(max-width:768px) {
-  .contact-grid { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
-}
-
-/* ===== FOOTER ===== */
-.footer { padding: 60px 0 28px; border-top: 1px solid rgba(255,255,255,0.04); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
-.footer-brand p { color: var(--gray-400); font-size: 14px; line-height: 1.7; margin-top: 12px; max-width: 300px; }
-.footer-tagline { font-family: var(--font-heading); font-size: 14px; font-weight: 600; color: var(--gray-300); margin-top: 4px; }
-.footer h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-300); margin-bottom: 16px; }
-.footer-links { list-style: none; }
-.footer-links li { margin-bottom: 10px; }
-.footer-links a { font-size: 14px; color: var(--gray-400); transition: color 0.3s ease; }
-.footer-links a:hover { color: var(--white); }
-.footer-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
-.footer-social { display: flex; gap: 12px; margin-top: 16px; }
-.footer-social a { width: 36px; height: 36px; border-radius: var(--radius-card); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
-.footer-social a:hover { background: rgba(0,212,170,0.15); }
-.footer-social a svg { width: 16px; height: 16px; fill: var(--gray-400); }
-.footer-social a:hover svg { fill: var(--white); }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.04); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.footer-bottom p { font-size: 13px; color: var(--gray-500); }
-@media(max-width:768px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-  .footer-bottom { flex-direction: column; text-align: center; }
-}
-@media(max-width:500px) { .footer-grid { grid-template-columns: 1fr; } }
-</style>
 </head>
 <body>
 
 <a href="#main-content" class="skip-link">Skip to content</a>
 
-<!-- ===== NAVIGATION ===== -->
+<!-- NAV -->
 <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
 <div class="nav-inner">
-<a href="#home" class="nav-logo" aria-label="RachTech Studio - Home">RachTech <span>Studio</span></a>
+<a href="index.html" class="nav-logo" aria-label="RachTech Studio - Home">Rach<span>Tech</span></a>
 <ul class="nav-links">
-<li><a href="#home" class="active" data-nav>Home</a></li>
-<li><a href="#about" data-nav>About</a></li>
-<li><a href="#services" data-nav>Services</a></li>
-<li><a href="#portfolio" data-nav>Portfolio</a></li>
-<li><a href="#testimonials" data-nav>Testimonials</a></li>
-<li><a href="#contact" data-nav>Contact</a></li>
+<li><a href="index.html" class="active" data-nav>Home</a></li>
+<li><a href="about.html" data-nav>About</a></li>
+<li><a href="services.html" data-nav>Services</a></li>
+<li><a href="portfolio.html" data-nav>Portfolio</a></li>
+<li><a href="testimonials.html" data-nav>Testimonials</a></li>
+<li><a href="contact.html" data-nav>Contact</a></li>
 </ul>
-<a href="#contact" class="nav-cta">Let's Work Together</a>
-<button class="nav-mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
-<span></span><span></span><span></span>
-</button>
+<a href="contact.html" class="nav-cta">Let's Work Together</a>
+<button class="nav-mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
-<button class="mobile-close" id="mobileClose" aria-label="Close menu">
-<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
-</button>
-<a href="#home" class="mobile-link">Home</a>
-<a href="#about" class="mobile-link">About</a>
-<a href="#services" class="mobile-link">Services</a>
-<a href="#portfolio" class="mobile-link">Portfolio</a>
-<a href="#testimonials" class="mobile-link">Testimonials</a>
-<a href="#contact" class="mobile-link">Contact</a>
-<a href="#contact" class="nav-cta" style="margin-top:16px">Let's Work Together</a>
+<button class="mobile-close" id="mobileClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button>
+<a href="index.html" class="mobile-link">Home</a>
+<a href="about.html" class="mobile-link">About</a>
+<a href="services.html" class="mobile-link">Services</a>
+<a href="portfolio.html" class="mobile-link">Portfolio</a>
+<a href="testimonials.html" class="mobile-link">Testimonials</a>
+<a href="contact.html" class="mobile-link">Contact</a>
+<a href="contact.html" class="nav-cta" style="margin-top:16px">Let's Work Together</a>
 </div>
 
-<!-- ===== HERO ===== -->
+<!-- HERO -->
 <section class="hero" id="home">
 <div class="hero-bg"></div>
-<div class="container hero-content">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-content">
 <div class="hero-badge">Design. Develop. Grow.</div>
 <h1>Websites That Work as Hard as You Do</h1>
 <p class="hero-text">I design and develop modern, high-converting websites for businesses ready to grow online. From sleek portfolios to powerful eCommerce stores — your vision, built to perform.</p>
 <div class="hero-ctas">
-<a href="#portfolio" class="btn-primary">See My Work</a>
-<a href="#contact" class="btn-secondary">Let's Talk</a>
+<a href="portfolio.html" class="btn btn-primary">See My Work</a>
+<a href="contact.html" class="btn btn-secondary">Let's Talk</a>
+</div>
+</div>
+<div class="hero-image reveal">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=450&fit=crop&q=80" alt="Modern website design displayed on laptop" class="hero-image-main" width="600" height="450">
+<img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=180&h=120&fit=crop&q=80" alt="Mobile responsive website design" class="hero-image-float" width="180" height="120">
+</div>
 </div>
 </div>
 </section>
 
 <main id="main-content">
 
-<!-- ===== ABOUT ===== -->
-<section class="section" id="about">
+<!-- TRUST BAR -->
+<div class="trust-bar">
+<div class="container">
+<div class="trust-items">
+<div class="trust-item"><div class="trust-num">50+</div><div class="trust-label">Websites Delivered</div></div>
+<div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">Client Satisfaction</div></div>
+<div class="trust-item"><div class="trust-num">18+</div><div class="trust-label">Industries Served</div></div>
+<div class="trust-item"><div class="trust-num">3+</div><div class="trust-label">Years Experience</div></div>
+</div>
+</div>
+</div>
+
+<!-- ABOUT PREVIEW -->
+<section class="section">
 <div class="container">
 <div class="about-grid">
 <div class="founder-img-wrap reveal">
-<div class="founder-img-accent"></div>
+<div class="founder-accent"></div>
 <img src="founder.png" alt="Racheal, founder of RachTech Studio" class="founder-img" loading="lazy" width="420" height="525">
 </div>
 <div class="about-text reveal">
 <div class="section-label">About</div>
 <h2 class="section-title">Meet the Designer Behind Your Next Website</h2>
 <p>Hi, I'm Racheal — the founder of RachTech Studio. With a degree in Computer Science and 50+ websites delivered across 18+ industries, I help businesses turn their online presence into a growth engine.</p>
-<p>I don't just build pretty websites — I build websites that convert visitors into customers. Whether you need a brand-new site, a complete redesign, or ongoing maintenance, I bring the same attention to detail and strategic thinking to every project.</p>
-<p>I work across Squarespace, WordPress, Wix, Shopify, and custom-coded solutions — because the right platform depends on your business, not my preference.</p>
-<a href="#services" class="btn-secondary" style="margin-top:24px">View My Services</a>
-</div>
-</div>
-<div class="stats-row reveal">
-<div class="stat-item">
-<div class="stat-num">50+</div>
-<div class="stat-label">Websites Delivered</div>
-</div>
-<div class="stat-item">
-<div class="stat-num">100%</div>
-<div class="stat-label">Client Satisfaction</div>
-</div>
-<div class="stat-item">
-<div class="stat-num">18+</div>
-<div class="stat-label">Industries Served</div>
-</div>
-<div class="stat-item">
-<div class="stat-num">3+</div>
-<div class="stat-label">Years Experience</div>
+<p>I don't just build pretty websites — I build websites that convert visitors into customers.</p>
+<a href="about.html" class="btn btn-secondary" style="margin-top:16px">Learn More About Me</a>
 </div>
 </div>
 </div>
 </section>
 
-<!-- ===== SERVICES ===== -->
-<section class="section" id="services" style="background:rgba(255,255,255,0.01)">
+<!-- SERVICES PREVIEW -->
+<section class="section section-alt">
 <div class="container">
 <div class="section-header center">
 <div class="section-label">Services</div>
 <h2 class="section-title">What I Can Build for You</h2>
+<p class="section-subtitle">From concept to launch, I handle every detail — design, development, and optimization.</p>
 </div>
 <div class="services-grid">
-<div class="service-card reveal">
-<div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><circle cx="8" cy="6" r="1"/><circle cx="12" cy="6" r="1"/></svg></div>
+<a href="services.html" class="service-card reveal">
+<div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></div>
 <h3>Web Design</h3>
-<p>Custom, responsive website designs that capture your brand identity and keep visitors engaged. Every layout is crafted for clarity, trust, and conversion.</p>
-<span class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-<div class="service-card reveal">
-<div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+<p>Custom, responsive designs that capture your brand and keep visitors engaged.</p>
+<span class="service-link">Learn More →</span>
+</a>
+<a href="services.html" class="service-card reveal">
+<div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
 <h3>Web Development</h3>
-<p>Clean, fast, SEO-friendly code that brings your design to life. Built for speed, accessibility, and seamless performance across all devices.</p>
-<span class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-<div class="service-card reveal">
-<div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
+<p>Clean, fast, SEO-friendly code built for speed and seamless performance.</p>
+<span class="service-link">Learn More →</span>
+</a>
+<a href="services.html" class="service-card reveal">
+<div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
 <h3>eCommerce</h3>
-<p>Online stores built to sell. Product pages, cart flows, and checkout experiences designed to turn browsers into buyers.</p>
-<span class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-<div class="service-card reveal">
-<div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+<p>Online stores built to sell — product pages, carts, and checkout that convert.</p>
+<span class="service-link">Learn More →</span>
+</a>
+<a href="services.html" class="service-card reveal">
+<div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
 <h3>Website Redesign</h3>
-<p>Outgrown your current site? I'll modernize your design, improve your UX, and optimize for today's web standards — without losing what makes your brand yours.</p>
-<span class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-<div class="service-card reveal">
-<div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
-<h3>Website Maintenance</h3>
-<p>Keep your site secure, updated, and performing at its best with ongoing maintenance plans tailored to your needs.</p>
-<span class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-<div class="service-card reveal">
-<div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4a2 2 0 012-2h8.5L20 7.5V20a2 2 0 01-2 2H6a2 2 0 01-2-2v-3"/><polyline points="14 2 14 8 20 8"/><path d="M2 15h10"/><path d="M9 12l3 3-3 3"/></svg></div>
+<p>Outgrown your site? I'll modernize your design and optimize for today's web.</p>
+<span class="service-link">Learn More →</span>
+</a>
+<a href="services.html" class="service-card reveal">
+<div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+<h3>Maintenance</h3>
+<p>Keep your site secure, updated, and performing at its best — ongoing.</p>
+<span class="service-link">Learn More →</span>
+</a>
+<a href="services.html" class="service-card reveal">
+<div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4a2 2 0 012-2h8.5L20 7.5V20a2 2 0 01-2 2H6a2 2 0 01-2-2v-3"/><polyline points="14 2 14 8 20 8"/><path d="M2 15h10"/><path d="M9 12l3 3-3 3"/></svg></div>
 <h3>Landing Pages</h3>
-<p>High-converting landing pages for campaigns, launches, and lead generation. One page. One goal. Maximum results.</p>
-<span class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
+<p>High-converting pages for campaigns, launches, and lead generation.</p>
+<span class="service-link">Learn More →</span>
+</a>
 </div>
 <div style="text-align:center;margin-top:48px">
-<a href="#portfolio" class="btn-primary">See the Results</a>
+<a href="services.html" class="btn btn-primary">View All Services</a>
 </div>
 </div>
 </section>
 
-<!-- ===== PORTFOLIO ===== -->
-<section class="section" id="portfolio">
+<!-- FEATURED WORK -->
+<section class="section">
 <div class="container">
 <div class="section-header center">
 <div class="section-label">Portfolio</div>
-<h2 class="section-title">My Work</h2>
+<h2 class="section-title">Featured Work</h2>
+<p class="section-subtitle">A selection of recent projects across different industries and platforms.</p>
 </div>
-<div class="filter-tabs" role="tablist" aria-label="Portfolio filters">
-<button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
-<button class="filter-tab" data-filter="squarespace" role="tab" aria-selected="false">Squarespace</button>
-<button class="filter-tab" data-filter="wordpress" role="tab" aria-selected="false">WordPress</button>
-<button class="filter-tab" data-filter="wix" role="tab" aria-selected="false">Wix</button>
-<button class="filter-tab" data-filter="ecommerce" role="tab" aria-selected="false">eCommerce</button>
-<button class="filter-tab" data-filter="landing" role="tab" aria-selected="false">Landing Pages</button>
-<button class="filter-tab" data-filter="redesign" role="tab" aria-selected="false">Redesigns</button>
-</div>
-<div class="portfolio-grid" id="portfolioGrid">
-
-<div class="portfolio-card reveal" data-category="squarespace"
-     data-name="Bloom Beauty Studio" data-industry="Beauty &amp; Skincare"
-     data-desc="A stunning Squarespace website for a premium beauty studio, featuring elegant product showcases, online booking integration, and a brand-focused design that captures the studio's luxury aesthetic."
-     data-tools="Squarespace 7.1,Custom CSS,Fluid Engine"
-     data-gradient="linear-gradient(135deg,#2d1b4e,#1a3a4a)">
+<div class="portfolio-grid" style="grid-template-columns:repeat(2,1fr)">
+<div class="portfolio-card reveal">
 <div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#2d1b4e,#1a3a4a)">
-<div class="portfolio-thumb-text">Bloom Beauty Studio</div>
-</div>
+<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=375&fit=crop&q=80" alt="Bloom Beauty Studio website project" width="600" height="375" loading="lazy">
 <div class="portfolio-overlay">
+<span class="overlay-tag">Squarespace</span>
 <span class="overlay-name">Bloom Beauty Studio</span>
-<span class="overlay-tag">Squarespace</span>
-<button class="overlay-btn" aria-label="View Bloom Beauty Studio project details">View Project</button>
+<span class="overlay-desc">Premium beauty studio website with online booking</span>
 </div>
 </div>
 </div>
-
-<div class="portfolio-card reveal" data-category="wordpress"
-     data-name="FreshBite Bakery" data-industry="Food &amp; Bakery"
-     data-desc="A warm, inviting WordPress website for an artisan bakery, featuring an online menu, ordering system, and mouthwatering gallery that drives foot traffic and online orders."
-     data-tools="WordPress,Elementor,WooCommerce"
-     data-gradient="linear-gradient(135deg,#4a2c1a,#1a2a3a)">
+<div class="portfolio-card reveal">
 <div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#4a2c1a,#1a2a3a)">
-<div class="portfolio-thumb-text">FreshBite Bakery</div>
-</div>
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=375&fit=crop&q=80" alt="GreenLeaf Eco eCommerce project" width="600" height="375" loading="lazy">
 <div class="portfolio-overlay">
-<span class="overlay-name">FreshBite Bakery</span>
-<span class="overlay-tag">WordPress</span>
-<button class="overlay-btn" aria-label="View FreshBite Bakery project details">View Project</button>
-</div>
-</div>
-</div>
-
-<div class="portfolio-card reveal" data-category="wix"
-     data-name="Summit Consulting Group" data-industry="Business Consulting"
-     data-desc="A corporate Wix website for a consulting firm, designed to establish authority and generate leads through strategic CTAs, case study showcases, and a streamlined contact flow."
-     data-tools="Wix Studio,Custom Design,SEO"
-     data-gradient="linear-gradient(135deg,#1a2a4a,#2a1a3a)">
-<div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#1a2a4a,#2a1a3a)">
-<div class="portfolio-thumb-text">Summit Consulting Group</div>
-</div>
-<div class="portfolio-overlay">
-<span class="overlay-name">Summit Consulting Group</span>
-<span class="overlay-tag">Wix</span>
-<button class="overlay-btn" aria-label="View Summit Consulting Group project details">View Project</button>
-</div>
-</div>
-</div>
-
-<div class="portfolio-card reveal" data-category="ecommerce"
-     data-name="GreenLeaf Eco" data-industry="Eco &amp; Sustainability"
-     data-desc="An eco-friendly eCommerce store built for a sustainable products brand, with clean product pages, story-driven content, and a smooth checkout experience that reflects the brand's values."
-     data-tools="Shopify,Custom Theme,Payment Integration"
-     data-gradient="linear-gradient(135deg,#1a3a2a,#2a3a1a)">
-<div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#1a3a2a,#2a3a1a)">
-<div class="portfolio-thumb-text">GreenLeaf Eco</div>
-</div>
-<div class="portfolio-overlay">
+<span class="overlay-tag">eCommerce</span>
 <span class="overlay-name">GreenLeaf Eco</span>
-<span class="overlay-tag">eCommerce</span>
-<button class="overlay-btn" aria-label="View GreenLeaf Eco project details">View Project</button>
+<span class="overlay-desc">Sustainable products eCommerce store</span>
 </div>
 </div>
 </div>
-
-<div class="portfolio-card reveal" data-category="landing"
-     data-name="Peak Fitness Hub" data-industry="Fitness &amp; Wellness"
-     data-desc="A high-converting landing page for a fitness brand's membership campaign, featuring bold visuals, social proof, and a streamlined sign-up flow that maximized conversions."
-     data-tools="HTML/CSS,JavaScript,Responsive Design"
-     data-gradient="linear-gradient(135deg,#3a1a1a,#1a1a3a)">
+<div class="portfolio-card reveal">
 <div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#3a1a1a,#1a1a3a)">
-<div class="portfolio-thumb-text">Peak Fitness Hub</div>
-</div>
+<img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=375&fit=crop&q=80" alt="Summit Consulting Group website project" width="600" height="375" loading="lazy">
 <div class="portfolio-overlay">
-<span class="overlay-name">Peak Fitness Hub</span>
+<span class="overlay-tag">Wix</span>
+<span class="overlay-name">Summit Consulting Group</span>
+<span class="overlay-desc">Corporate consulting site with lead generation</span>
+</div>
+</div>
+</div>
+<div class="portfolio-card reveal">
+<div class="portfolio-thumb">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=375&fit=crop&q=80" alt="Peak Fitness Hub landing page project" width="600" height="375" loading="lazy">
+<div class="portfolio-overlay">
 <span class="overlay-tag">Landing Page</span>
-<button class="overlay-btn" aria-label="View Peak Fitness Hub project details">View Project</button>
+<span class="overlay-name">Peak Fitness Hub</span>
+<span class="overlay-desc">High-converting fitness membership campaign</span>
 </div>
 </div>
 </div>
-
-<div class="portfolio-card reveal" data-category="redesign"
-     data-name="UrbanNest Realty" data-industry="Real Estate"
-     data-desc="A complete website redesign for a real estate agency, transforming an outdated site into a modern, property-focused platform with improved search, listings, and lead generation."
-     data-tools="WordPress,Elementor,IDX Integration"
-     data-gradient="linear-gradient(135deg,#2a2a1a,#1a2a2a)">
-<div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#2a2a1a,#1a2a2a)">
-<div class="portfolio-thumb-text">UrbanNest Realty</div>
 </div>
-<div class="portfolio-overlay">
-<span class="overlay-name">UrbanNest Realty</span>
-<span class="overlay-tag">Redesign</span>
-<button class="overlay-btn" aria-label="View UrbanNest Realty project details">View Project</button>
-</div>
-</div>
-</div>
-
-<div class="portfolio-card reveal" data-category="squarespace"
-     data-name="Skyline Aviation" data-industry="Aviation"
-     data-desc="A professional Squarespace website for an aviation services company, showcasing their fleet, services, and safety credentials with a clean, trust-building design."
-     data-tools="Squarespace 7.1,Custom CSS,Responsive"
-     data-gradient="linear-gradient(135deg,#1a2a3a,#3a2a1a)">
-<div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#1a2a3a,#3a2a1a)">
-<div class="portfolio-thumb-text">Skyline Aviation</div>
-</div>
-<div class="portfolio-overlay">
-<span class="overlay-name">Skyline Aviation</span>
-<span class="overlay-tag">Squarespace</span>
-<button class="overlay-btn" aria-label="View Skyline Aviation project details">View Project</button>
-</div>
-</div>
-</div>
-
-<div class="portfolio-card reveal" data-category="ecommerce"
-     data-name="Luxe Skincare Co." data-industry="Skincare &amp; Beauty"
-     data-desc="A luxury eCommerce website for a premium skincare brand, with stunning product photography integration, ingredient storytelling, and a seamless shopping experience."
-     data-tools="Shopify,Custom Theme,Product Pages"
-     data-gradient="linear-gradient(135deg,#3a1a2a,#1a3a3a)">
-<div class="portfolio-thumb">
-<div class="portfolio-thumb-bg" style="background:linear-gradient(135deg,#3a1a2a,#1a3a3a)">
-<div class="portfolio-thumb-text">Luxe Skincare Co.</div>
-</div>
-<div class="portfolio-overlay">
-<span class="overlay-name">Luxe Skincare Co.</span>
-<span class="overlay-tag">eCommerce</span>
-<button class="overlay-btn" aria-label="View Luxe Skincare Co. project details">View Project</button>
-</div>
-</div>
-</div>
-
-</div>
-<div class="portfolio-cta reveal">
-<p>Every project starts with a conversation. Let's start yours.</p>
-<a href="#contact" class="btn-primary">Get in Touch</a>
+<div style="text-align:center;margin-top:48px" class="reveal">
+<p style="font-size:18px;color:var(--gray-300);margin-bottom:24px;font-style:italic">Every project starts with a conversation. Let's start yours.</p>
+<a href="portfolio.html" class="btn btn-primary">View All Projects</a>
 </div>
 </div>
 </section>
 
-<!-- ===== LIGHTBOX ===== -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project details">
-<button class="lightbox-close" id="lightboxClose" aria-label="Close project details">
-<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
-</button>
-<div class="lightbox-content">
-<div class="lightbox-image" id="lightboxImage"></div>
-<div class="lightbox-body">
-<h3 id="lightboxName"></h3>
-<div class="lightbox-industry" id="lightboxIndustry"></div>
-<p id="lightboxDesc"></p>
-<div class="lightbox-badges" id="lightboxBadges"></div>
-<a href="#" class="btn-primary" target="_blank" rel="noopener" id="lightboxLink">Visit Live Site</a>
-<p style="font-size:12px;color:var(--gray-500);margin-top:12px;font-style:italic">Placeholder — link will be updated with the real project URL.</p>
-</div>
-</div>
-</div>
-
-<!-- ===== TESTIMONIALS ===== -->
-<section class="section" id="testimonials" style="background:rgba(255,255,255,0.01)">
+<!-- TESTIMONIAL PREVIEW -->
+<section class="section section-alt">
 <div class="container">
 <div class="section-header center">
 <div class="section-label">Testimonials</div>
 <h2 class="section-title">What Clients Say</h2>
 </div>
-<div class="testimonial-carousel" role="region" aria-label="Client testimonials">
-<div class="testimonial-track" id="testimonialTrack">
-<div class="testimonial-slide">
-<div class="testimonial-slide-inner">
+<div style="max-width:700px;margin:0 auto;text-align:center;padding:48px 32px;border-radius:var(--radius-card);background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)" class="reveal">
 <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-<blockquote>"Racheal delivered exactly what we needed — a clean, professional website that our clients love. Communication was excellent throughout, and the project was delivered ahead of schedule."</blockquote>
-<div class="testimonial-author-name">Client Name</div>
-<div class="testimonial-author-biz">Business Name</div>
+<blockquote style="font-size:18px;color:var(--gray-200);line-height:1.8;font-style:italic;margin-bottom:24px">"Racheal delivered exactly what we needed — a clean, professional website that our clients love. Communication was excellent throughout, and the project was delivered ahead of schedule."</blockquote>
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=56&h=56&fit=crop&q=80" alt="Client portrait" class="testimonial-avatar" width="56" height="56" loading="lazy">
+<div class="testimonial-name" style="font-family:var(--font-heading);font-size:16px;font-weight:600;color:var(--white)">Happy Client</div>
+<div style="font-size:14px;color:var(--gray-400)">Business Owner</div>
 </div>
+<div style="text-align:center;margin-top:32px">
+<a href="testimonials.html" class="btn btn-secondary">Read More Reviews</a>
 </div>
-<div class="testimonial-slide">
-<div class="testimonial-slide-inner">
-<div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-<blockquote>"Our new website has completely transformed how customers see our business. The design is modern, the site loads fast, and we've seen a noticeable increase in enquiries since launch."</blockquote>
-<div class="testimonial-author-name">Client Name</div>
-<div class="testimonial-author-biz">Business Name</div>
-</div>
-</div>
-<div class="testimonial-slide">
-<div class="testimonial-slide-inner">
-<div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-<blockquote>"Working with RachTech Studio was seamless from start to finish. They took the time to understand our brand, and the final website exceeded our expectations in every way."</blockquote>
-<div class="testimonial-author-name">Client Name</div>
-<div class="testimonial-author-biz">Business Name</div>
-</div>
-</div>
-<div class="testimonial-slide">
-<div class="testimonial-slide-inner">
-<div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-<blockquote>"I needed an eCommerce store that was easy to manage and looked premium. Racheal delivered both — the store is beautiful, the checkout works flawlessly, and sales have been growing steadily."</blockquote>
-<div class="testimonial-author-name">Client Name</div>
-<div class="testimonial-author-biz">Business Name</div>
-</div>
-</div>
-</div>
-<div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Testimonial navigation">
-<button class="carousel-dot active" data-slide="0" role="tab" aria-label="Testimonial 1" aria-selected="true"></button>
-<button class="carousel-dot" data-slide="1" role="tab" aria-label="Testimonial 2" aria-selected="false"></button>
-<button class="carousel-dot" data-slide="2" role="tab" aria-label="Testimonial 3" aria-selected="false"></button>
-<button class="carousel-dot" data-slide="3" role="tab" aria-label="Testimonial 4" aria-selected="false"></button>
-</div>
-</div>
-<p class="testimonial-note">These are placeholder testimonials. Replace with genuine client feedback when available.</p>
 </div>
 </section>
 
-<!-- ===== CTA BANNER ===== -->
+<!-- CTA BANNER -->
 <section class="cta-banner">
-<h2>Your website is your hardest-working employee. Let's make sure it's doing its job.</h2>
-<a href="#contact" class="btn-primary">Start Your Project</a>
-</section>
-
-<!-- ===== CONTACT ===== -->
-<section class="section contact-section" id="contact">
-<div class="container">
-<div class="contact-grid">
-<div class="contact-info reveal">
-<div class="section-label">Contact</div>
-<h2 class="section-title">Let's Build Something Great</h2>
-<p>Tell me about your project and I'll get back to you within 24 hours with a free consultation.</p>
-<div class="contact-detail">
-<div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-<div>
-<div class="contact-detail-label">Email</div>
-<a href="mailto:rachtechstudio@gmail.com">rachtechstudio@gmail.com</a>
-</div>
-</div>
-<div class="contact-detail">
-<div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-<div>
-<div class="contact-detail-label">Response Time</div>
-<span style="color:var(--white)">I respond within 24 hours</span>
-</div>
-</div>
-<div class="social-links">
-<a href="#" class="social-link" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-<a href="#" class="social-link" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-<a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-<a href="https://github.com/sundayracheal870-web" class="social-link" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-</div>
-</div>
-<form class="contact-form reveal" id="contactForm" novalidate>
-<div class="form-group">
-<label for="fullName">Name</label>
-<input type="text" id="fullName" name="fullName" placeholder="Your name" required aria-required="true">
-<span class="form-error" id="nameError">Please enter your name.</span>
-</div>
-<div class="form-group">
-<label for="email">Email</label>
-<input type="email" id="email" name="email" placeholder="your@email.com" required aria-required="true">
-<span class="form-error" id="emailError">Please enter a valid email address.</span>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label for="projectType">Project Type</label>
-<select id="projectType" name="projectType" aria-label="Select project type">
-<option value="">Select project type</option>
-<option value="new">New Website</option>
-<option value="redesign">Website Redesign</option>
-<option value="ecommerce">eCommerce Store</option>
-<option value="landing">Landing Page</option>
-<option value="maintenance">Website Maintenance</option>
-<option value="other">Other</option>
-</select>
-</div>
-<div class="form-group">
-<label for="budget">Budget Range</label>
-<select id="budget" name="budget" aria-label="Select budget range">
-<option value="">Select budget range</option>
-<option value="under500">Under $500</option>
-<option value="500-1000">$500 - $1,000</option>
-<option value="1000-2500">$1,000 - $2,500</option>
-<option value="2500-5000">$2,500 - $5,000</option>
-<option value="5000+">$5,000+</option>
-</select>
-</div>
-</div>
-<div class="form-group">
-<label for="message">Message</label>
-<textarea id="message" name="message" placeholder="Tell me about your project..." required aria-required="true"></textarea>
-<span class="form-error" id="messageError">Please enter a message.</span>
-</div>
-<button type="submit" class="form-submit">Send My Project Details</button>
-<div class="form-success" id="formSuccess">
-<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-Thank you! I'll be in touch within 24 hours.
-</div>
-<p class="form-note">Note: Connect a form handler (Formspree, Netlify Forms, etc.) to receive submissions by email.</p>
-</form>
-</div>
-</div>
+<h2>Your website is your hardest-working employee.<br>Let's make sure it's doing its job.</h2>
+<p>Ready to grow your business online? Let's talk about your project.</p>
+<a href="contact.html" class="btn btn-primary">Start Your Project</a>
 </section>
 
 </main>
 
-<!-- ===== FOOTER ===== -->
+<!-- FOOTER -->
 <footer class="footer" role="contentinfo">
 <div class="container">
 <div class="footer-grid">
 <div class="footer-brand">
-<a href="#home" class="nav-logo" style="margin-bottom:4px" aria-label="RachTech Studio - Home">RachTech <span style="color:var(--teal)">Studio</span></a>
+<a href="index.html" class="nav-logo" style="margin-bottom:4px">Rach<span style="color:var(--teal)">Tech</span></a>
 <div class="footer-tagline">Design. Develop. Grow.</div>
 <p>I help businesses build professional, high-converting websites that drive growth and deliver results.</p>
 <div class="footer-social">
 <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 110-4.126 2.062 2.062 0 010 4.126zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
 </div>
 </div>
 <div>
 <h4>Quick Links</h4>
 <ul class="footer-links">
-<li><a href="#about">About</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#portfolio">Portfolio</a></li>
-<li><a href="#contact">Contact</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
 </ul>
 </div>
 <div>
 <h4>Services</h4>
 <ul class="footer-links">
-<li><a href="#services">Web Design</a></li>
-<li><a href="#services">Web Development</a></li>
-<li><a href="#services">eCommerce</a></li>
-<li><a href="#services">Redesigns</a></li>
-<li><a href="#services">Maintenance</a></li>
-<li><a href="#services">Landing Pages</a></li>
+<li><a href="services.html">Web Design</a></li>
+<li><a href="services.html">Web Development</a></li>
+<li><a href="services.html">eCommerce</a></li>
+<li><a href="services.html">Redesigns</a></li>
+<li><a href="services.html">Maintenance</a></li>
+<li><a href="services.html">Landing Pages</a></li>
 </ul>
 </div>
 <div>
 <h4>Contact</h4>
 <ul class="footer-links">
 <li><a href="mailto:rachtechstudio@gmail.com">rachtechstudio@gmail.com</a></li>
-<li><a href="https://www.winsomeideas.com" target="_blank" rel="noopener">Past Work</a></li>
+<li><a href="contact.html">Get a Free Quote</a></li>
 </ul>
 </div>
 </div>
@@ -796,154 +301,6 @@ Thank you! I'll be in touch within 24 hours.
 </div>
 </footer>
 
-<!-- ===== JAVASCRIPT ===== -->
-<script>
-// Sticky nav
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
-
-// Mobile menu
-const toggle = document.getElementById('mobileToggle');
-const menu = document.getElementById('mobileMenu');
-const closeBtn = document.getElementById('mobileClose');
-toggle.addEventListener('click', () => { menu.classList.add('open'); toggle.setAttribute('aria-expanded','true'); });
-closeBtn.addEventListener('click', () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
-document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }));
-
-// Active nav on scroll
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('[data-nav]');
-function updateNav() {
-  const y = window.scrollY + 120;
-  sections.forEach(s => {
-    const top = s.offsetTop;
-    const h = s.offsetHeight;
-    const id = s.getAttribute('id');
-    if (y >= top && y < top + h) {
-      navLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === '#' + id) l.classList.add('active'); });
-    }
-  });
-}
-window.addEventListener('scroll', updateNav);
-
-// Scroll reveal (Intersection Observer)
-const reveals = document.querySelectorAll('.reveal');
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-      revealObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-reveals.forEach(r => {
-  r.style.opacity = '0';
-  r.style.transform = 'translateY(30px)';
-  r.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-  revealObs.observe(r);
-});
-
-// Portfolio filter
-const filterTabs = document.querySelectorAll('.filter-tab');
-const portfolioCards = document.querySelectorAll('.portfolio-card');
-filterTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    filterTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected','true');
-    const filter = tab.getAttribute('data-filter');
-    portfolioCards.forEach(card => {
-      if (filter === 'all' || card.getAttribute('data-category') === filter) {
-        card.classList.remove('hidden');
-        card.style.animation = 'fadeIn 0.4s ease forwards';
-      } else {
-        card.classList.add('hidden');
-      }
-    });
-  });
-});
-
-// Portfolio lightbox
-const lightbox = document.getElementById('lightbox');
-const lightboxClose = document.getElementById('lightboxClose');
-document.querySelectorAll('.overlay-btn').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const card = btn.closest('.portfolio-card');
-    document.getElementById('lightboxName').textContent = card.dataset.name;
-    document.getElementById('lightboxIndustry').textContent = card.dataset.industry;
-    document.getElementById('lightboxDesc').textContent = card.dataset.desc;
-    document.getElementById('lightboxImage').style.background = card.dataset.gradient;
-    document.getElementById('lightboxImage').innerHTML = '<div style="font-family:var(--font-heading);font-size:24px;font-weight:600;color:rgba(255,255,255,0.6)">' + card.dataset.name + '</div>';
-    const badges = card.dataset.tools.split(',');
-    document.getElementById('lightboxBadges').innerHTML = badges.map(b => '<span class="lightbox-badge">' + b.trim() + '</span>').join('');
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  });
-});
-lightboxClose.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
-function closeLightbox() {
-  lightbox.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-// Testimonial carousel
-const track = document.getElementById('testimonialTrack');
-const dots = document.querySelectorAll('.carousel-dot');
-let currentSlide = 0;
-let autoRotate;
-function goToSlide(n) {
-  currentSlide = n;
-  track.style.transform = 'translateX(-' + (n * 100) + '%)';
-  dots.forEach((d, i) => {
-    d.classList.toggle('active', i === n);
-    d.setAttribute('aria-selected', i === n ? 'true' : 'false');
-  });
-}
-dots.forEach(dot => {
-  dot.addEventListener('click', () => {
-    goToSlide(parseInt(dot.dataset.slide));
-    resetAutoRotate();
-  });
-});
-function resetAutoRotate() {
-  clearInterval(autoRotate);
-  autoRotate = setInterval(() => { goToSlide((currentSlide + 1) % 4); }, 5000);
-}
-autoRotate = setInterval(() => { goToSlide((currentSlide + 1) % 4); }, 5000);
-
-// Contact form validation
-const form = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-  let valid = true;
-  const name = document.getElementById('fullName');
-  const email = document.getElementById('email');
-  const message = document.getElementById('message');
-  // Reset
-  [name, email, message].forEach(f => f.classList.remove('invalid'));
-  document.querySelectorAll('.form-error').forEach(e => e.style.display = 'none');
-  // Validate name
-  if (!name.value.trim()) { name.classList.add('invalid'); document.getElementById('nameError').style.display = 'block'; valid = false; }
-  // Validate email
-  if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { email.classList.add('invalid'); document.getElementById('emailError').style.display = 'block'; valid = false; }
-  // Validate message
-  if (!message.value.trim()) { message.classList.add('invalid'); document.getElementById('messageError').style.display = 'block'; valid = false; }
-  if (valid) {
-    form.style.display = 'none';
-    formSuccess.style.display = 'block';
-    setTimeout(() => { form.style.display = ''; formSuccess.style.display = 'none'; form.reset(); }, 4000);
-  }
-});
-
-// Fade-in animation keyframe
-const style = document.createElement('style');
-style.textContent = '@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}';
-document.head.appendChild(style);
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
